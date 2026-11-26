@@ -1,0 +1,11 @@
+# Wokwi for VS Code – spúšťa firmware skompilovaný cez PlatformIO (najprv: pio run)
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32dev/firmware.bin'
+elf = '.pio/build/esp32dev/firmware.elf'
+
+# http://localhost:8180 na PC → port 80 na simulovanom ESP32
+# (funguje len vo VS Code rozšírení, nie na wokwi.com v prehliadači)
+[[net.forward]]
+from = "localhost:8180"
+to = "target:80"
